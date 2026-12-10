@@ -224,8 +224,37 @@ img{display:block;max-width:100%}
   text-transform: none;
 }
 
-.filmPoster[data-film='my-girl'] {
-  margin-top: clamp(126px, 26dvh, 265px);
+.featuredFilm {
+  /* Reserve the original five-line space so the following poster row stays in place. */
+  --statement-space: calc(5.58 * clamp(20px, 3.05vw, 54px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max(clamp(126px, 26dvh, 265px), var(--statement-space)) auto;
+  align-items: start;
+  gap: clamp(22px, 4dvh, 42px);
+}
+
+.featuredFilm > .filmPoster {
+  position: relative;
+  inset-block-start: clamp(24px, 4.2dvh, 44px);
+}
+
+.filmStatement {
+  justify-self: end;
+  width: calc(100% + min(9.5vw, 9rem));
+  margin: 0;
+  color: #281e2e;
+  font: 620 clamp(22px, 3.28vw, 58px)/1.08 'Geist Particles', sans-serif;
+  letter-spacing: -0.055em;
+  text-align: right;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.filmStatement span {
+  display: block;
+  margin-block-start: 0.18em;
+  color: #875343;
 }
 
 .filmPoster[data-film='letter-from-heaven'] {
@@ -20755,7 +20784,7 @@ var jsx_runtime = __webpack_require__(659);
 var client = __webpack_require__(647);
 // EXTERNAL MODULE: ../../../../../../Users/kakijiang/Desktop/film-festival/ai-website-cloner-template/node_modules/react/index.js
 var react = __webpack_require__(579);
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/assets.js
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/assets.js
 
 const assets = JSON.parse(document.getElementById("studio-assets").textContent);
 function assetUrl(name) { return assets[name]; }
@@ -20763,7 +20792,7 @@ function Image({ unoptimized, src, ...props }) {
   const asset = typeof src === "string" && src.startsWith("/sites/6g-studio/") ? assets[src.slice("/sites/6g-studio/".length)] : undefined;
   return (0,react.createElement)("img", { ...props, src: asset ?? src });
 }
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/works.ts
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/works.ts
 const goodbyePoster = { title: "好好说再见 1", src: "/sites/6g-studio/works/homepage/goodbye-1.webp", width: 1000, height: 1400 };
 const myGirlPoster = { title: "My girl 1", src: "/sites/6g-studio/works/homepage/my-girl-1.webp", width: 953, height: 1400 };
 const letterPoster = { title: "天堂回信 1", src: "/sites/6g-studio/works/homepage/letter-from-heaven-1.webp", width: 1000, height: 1379 };
@@ -20772,13 +20801,14 @@ const cocoPoster = { title: "coco 1", src: "/sites/6g-studio/works/homepage/coco
 const films = [
     {
         slug: "goodbye",
-        title: "The Shore Of Life",
+        title: "The Shore of Life",
         poster: goodbyePoster,
         editorial: {
             lead: "Say Goodbye To Mother",
             credit: "Chi Zhang｜2025｜",
             synopsis: "Single mother Nuo Ying, suffering from a terminal illness. She concealed the truth from her young daughter and planned to entrust her daughter to her long-estranged father, Dahai Ying. But this decision made the child even more frightened instead. In the final stage of life, Nuo Ying bid farewell to her daughter in another way.",
             response: "Don't hide, don't lie. Children are more sensitive than you think.",
+            discussionQuestion: "If you were the little girl in the film, what would you most like to do with mother?",
         },
     },
     {
@@ -20790,17 +20820,19 @@ const films = [
             credit: "Howard Zieff｜1991｜PG",
             synopsis: "In the summer of 1972, eleven-year-old Vada was living in the funeral home run by her father. She brushed past death every day, but no one had ever talked to her about it: How did Mom pass away? Why does Dad never mention it? She quietly blamed Mom’s death on herself. It was not until the best friend Thomas suddenly left that the words that had been left unsaid were finally spoken by someone.",
             response: "Avoidance after death will lead children into another abyss.",
+            discussionQuestion: "If Vada told you that she thought her mother's death was her fault, what would you say to her?",
         },
     },
     {
         slug: "letter-from-heaven",
-        title: "An Answer From Heaven",
+        title: "An Answer from Heaven",
         poster: letterPoster,
         editorial: {
             lead: "Say Goodbye To Grandpa",
             credit: "Junzheng Wang｜1992｜",
             synopsis: "In the 1990s, Beijing. Chenchen and her retired postman grandpa depend on each other for survival. One day, Grandpa tied a letter from a deceased recipient to a kite and then set the kite free. Grandpa told Chenchen that he would get it in heaven. At the end, Grandpa also left. Chenchen sent a birthday card into the sky in the same way.",
             response: "Talking doesn't have to be a class. It can also be something that can be done together.",
+            discussionQuestion: "Do you have a letter you want to write to someone now?",
         },
     },
     {
@@ -20812,17 +20844,19 @@ const films = [
             credit: "Jiangjiang Liu｜2022",
             synopsis: "What is death? Xiao Wen doesn’t know. She only knew that her grandmother was gone and she had to find her grandmother. It was not until she learned that her grandmother had been cremated that she truly felt lost for the first time. Later, she drew a picture on the urn of another deceased girl. It seems that she has her own answer to death.",
             response: "Through equal communication, you will learn something from your child.",
+            discussionQuestion: "If Xiaowen asks you where her grandmother has gone, how would you answer her？",
         },
     },
     {
         slug: "coco",
-        title: "COCO",
+        title: "Coco",
         poster: cocoPoster,
         editorial: {
             lead: "Remember Them",
             credit: "Lee Unkrich & Adrian Molina｜2017｜PG",
             synopsis: "On the eve of the Day of the Dead in Mexico, Miguel accidentally entered the world of the dead. To return to the human world before sunrise, he must first find the blessings of his ancestors and also figure out: when exactly does a person truly leave?",
             response: "As long as you still remember, he/she has not left.",
+            discussionQuestion: "Is there anything that makes you think of someone whenever you see it?",
         },
     },
 ];
@@ -20841,9 +20875,9 @@ const workCards = [
     { title: "人生大事 2", src: "/sites/6g-studio/works/homepage/lighting-up-the-stars-2.webp", width: 990, height: 1400 },
 ];
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/styles.js
-/* harmony default export */ const styles = ({"js":"js","home":"home","opening":"opening","stage":"stage","titleNote":"titleNote","titleLayer":"titleLayer","titleParticles":"titleParticles","findAnswer":"findAnswer","findAnswerArrow":"findAnswerArrow","fallingStars":"fallingStars","fallingStar":"fallingStar","trailerSequence":"trailerSequence","trailerVisibility":"trailerVisibility","answerPage":"answerPage","trailerStage":"trailerStage","trailerContent":"trailerContent","trailerTitle":"trailerTitle","trailerStar":"trailerStar","starHalf":"starHalf","afterTrailer":"afterTrailer","filmPoster":"filmPoster","filmDetail":"filmDetail","filmDetailLead":"filmDetailLead","filmDetailColumns":"filmDetailColumns","filmDetailPoster":"filmDetailPoster","filmDetailCopy":"filmDetailCopy","filmDetailCredit":"filmDetailCredit","filmDetailNotes":"filmDetailNotes","filmDetailResponse":"filmDetailResponse","gallery":"gallery","card":"card","cardEcho":"cardEcho","trailerFrame":"trailerFrame","trailerStatus":"trailerStatus","trailerPlay":"trailerPlay","trailerBilibili":"trailerBilibili"});
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/gallery.tsx
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/styles.js
+/* harmony default export */ const styles = ({"js":"js","home":"home","opening":"opening","stage":"stage","titleNote":"titleNote","titleLayer":"titleLayer","titleParticles":"titleParticles","findAnswer":"findAnswer","findAnswerArrow":"findAnswerArrow","fallingStars":"fallingStars","fallingStar":"fallingStar","trailerSequence":"trailerSequence","trailerVisibility":"trailerVisibility","answerPage":"answerPage","trailerStage":"trailerStage","trailerContent":"trailerContent","trailerTitle":"trailerTitle","trailerStar":"trailerStar","starHalf":"starHalf","afterTrailer":"afterTrailer","filmPoster":"filmPoster","featuredFilm":"featuredFilm","filmStatement":"filmStatement","filmDetail":"filmDetail","filmDetailLead":"filmDetailLead","filmDetailColumns":"filmDetailColumns","filmDetailPoster":"filmDetailPoster","filmDetailCopy":"filmDetailCopy","filmDetailCredit":"filmDetailCredit","filmDetailNotes":"filmDetailNotes","filmDetailResponse":"filmDetailResponse","gallery":"gallery","card":"card","cardEcho":"cardEcho","trailerFrame":"trailerFrame","trailerStatus":"trailerStatus","trailerPlay":"trailerPlay","trailerBilibili":"trailerBilibili"});
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/gallery.tsx
 "use client";
 
 
@@ -20932,7 +20966,7 @@ function Gallery({ motionPosition }) {
     return ((0,jsx_runtime.jsx)("div", { className: styles.gallery, ref: host, "aria-label": "Selected works", children: workCards.map((work) => ((0,jsx_runtime.jsxs)("figure", { className: styles.card, "data-gallery-card": work.title, "data-aspect": work.width / work.height, children: [(0,jsx_runtime.jsx)(Image, { src: assetUrl(work.src.replace("/sites/6g-studio/", "")), width: work.width, height: work.height, alt: work.title, loading: "eager", unoptimized: true, draggable: false }), (0,jsx_runtime.jsx)(Image, { className: styles.cardEcho, src: assetUrl(work.src.replace("/sites/6g-studio/", "")), width: work.width, height: work.height, alt: "", loading: "eager", unoptimized: true, draggable: false })] }, work.src))) }));
 }
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/ParticleText.jsx
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/ParticleText.jsx
 'use client';
 
 
@@ -21665,9 +21699,9 @@ const ParticleText = ({ text = 'React Bits', particleSize = 2, density = 4, colo
     }, []);
     return ((0,jsx_runtime.jsxs)("div", { ref: containerRef, className: `particle-text ${className}`.trim(), style: style, children: [(0,jsx_runtime.jsx)("canvas", { ref: canvasRef, className: "particle-text__canvas", "aria-hidden": "true" }), (0,jsx_runtime.jsx)("span", { className: "particle-text__sr", children: text })] }));
 };
-/* harmony default export */ const film_particle_qypEdA_ParticleText = (ParticleText);
+/* harmony default export */ const film_particle_uB07iV_ParticleText = (ParticleText);
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/poster-transition.ts
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/poster-transition.ts
 const storageKey = "film-festival:poster-start";
 function rememberPosterPosition(slug, poster) {
     const { left, top, width, height } = poster.getBoundingClientRect();
@@ -21710,7 +21744,7 @@ function animatePosterArrival(slug, poster) {
     ], { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
 }
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/trailer-player.tsx
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/trailer-player.tsx
 "use client";
 
 
@@ -21768,7 +21802,7 @@ function TrailerPlayer({ source, visibility }) {
     return ((0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("div", { className: styles.trailerFrame, inert: !active, children: [(0,jsx_runtime.jsx)("video", { ref: video, src: source, muted: !watching, loop: !watching, controls: watching, playsInline: true, preload: "metadata", "aria-label": "Film festival trailer", onError: () => setUnavailable(true) }), unavailable ? ((0,jsx_runtime.jsx)("p", { className: styles.trailerStatus, role: "status", children: "Video unavailable" })) : !watching && ((0,jsx_runtime.jsx)("button", { className: styles.trailerPlay, type: "button", "aria-label": "Play trailer", onClick: playWithSound, children: (0,jsx_runtime.jsx)("span", { "aria-hidden": "true", children: "\u25B6" }) }))] }), (0,jsx_runtime.jsxs)("a", { className: styles.trailerBilibili, href: bilibiliUrl, target: "_blank", rel: "noopener", inert: !active, children: ["Watch on Bilibili ", (0,jsx_runtime.jsx)("span", { "aria-hidden": "true", children: "\u2197" })] })] }));
 }
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/studio-home.tsx
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/studio-home.tsx
 "use client";
 
 
@@ -21905,7 +21939,7 @@ function StudioHome({ standalone = false }) {
                                 return;
                             finger.current = event.clientY;
                             event.currentTarget.setPointerCapture(event.pointerId);
-                        }, onPointerMove: moveSwipe, onPointerUp: () => { finger.current = null; }, onPointerCancel: () => { finger.current = null; }, children: [(0,jsx_runtime.jsx)("p", { className: styles.titleNote, children: "This is a student project" }), (0,jsx_runtime.jsx)(Gallery, { motionPosition: position })] }), (0,jsx_runtime.jsx)("div", { className: styles.titleLayer, ref: titleLayer, "aria-hidden": "true", children: (0,jsx_runtime.jsx)(film_particle_qypEdA_ParticleText, { text: title, className: styles.titleParticles, style: { width: "100%", height: 360, maxHeight: "100%" }, particleSize: 2, density: 4, color: "currentColor", highlightColor: "#ff5a36", highlightMode: "motion", shape: "circle", intro: "gather", scatter: 180, gatherDuration: 1600, stagger: 420, clickBurst: true, burstStrength: 1, pointerRepel: 18, repelRadius: 72, idleDrift: 0.7, trigger: "mount", fontSize: "clamp(3rem, 12vw, 8rem)", fontWeight: 800, fontFamily: "inherit", glow: true }) }), (0,jsx_runtime.jsxs)("a", { className: styles.findAnswer, href: answerHash, ref: answerLink, onClick: (event) => {
+                        }, onPointerMove: moveSwipe, onPointerUp: () => { finger.current = null; }, onPointerCancel: () => { finger.current = null; }, children: [(0,jsx_runtime.jsx)("p", { className: styles.titleNote, children: "This is a student project" }), (0,jsx_runtime.jsx)(Gallery, { motionPosition: position })] }), (0,jsx_runtime.jsx)("div", { className: styles.titleLayer, ref: titleLayer, "aria-hidden": "true", children: (0,jsx_runtime.jsx)(film_particle_uB07iV_ParticleText, { text: title, className: styles.titleParticles, style: { width: "100%", height: 360, maxHeight: "100%" }, particleSize: 2, density: 4, color: "currentColor", highlightColor: "#ff5a36", highlightMode: "motion", shape: "circle", intro: "gather", scatter: 180, gatherDuration: 1600, stagger: 420, clickBurst: true, burstStrength: 1, pointerRepel: 18, repelRadius: 72, idleDrift: 0.7, trigger: "mount", fontSize: "clamp(3rem, 12vw, 8rem)", fontWeight: 800, fontFamily: "inherit", glow: true }) }), (0,jsx_runtime.jsxs)("a", { className: styles.findAnswer, href: answerHash, ref: answerLink, onClick: (event) => {
                             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
                                 return;
                             event.preventDefault();
@@ -21925,17 +21959,22 @@ function StudioHome({ standalone = false }) {
                         animationDuration: `${duration}ms`,
                         "--drift": `${drift}px`,
                         "--tilt": `${tilt}deg`,
-                    } }, left))) }, starFall)), (0,jsx_runtime.jsxs)("div", { className: styles.trailerSequence, ref: trailerSequence, children: [(0,jsx_runtime.jsx)("div", { className: styles.trailerVisibility, ref: trailerVisibility, "aria-hidden": "true" }), (0,jsx_runtime.jsx)("section", { id: "answer", className: styles.answerPage, ref: answer, "aria-labelledby": "trailer-heading", tabIndex: -1, children: (0,jsx_runtime.jsxs)("div", { className: styles.trailerStage, children: [(0,jsx_runtime.jsxs)("div", { className: styles.trailerContent, children: [(0,jsx_runtime.jsx)("h2", { id: "trailer-heading", className: styles.trailerTitle, children: "The Trailer" }), (0,jsx_runtime.jsx)(TrailerPlayer, { source: standalone ? "./videos/trailer.mp4" : "/videos/trailer.mp4", visibility: trailerVisibility })] }), (0,jsx_runtime.jsx)("div", { className: styles.trailerStar, "aria-hidden": "true", children: ["left", "right"].map((side) => ((0,jsx_runtime.jsx)("svg", { className: styles.starHalf, "data-side": side, viewBox: "0 0 100 200", preserveAspectRatio: "none", children: (0,jsx_runtime.jsx)("path", { d: starHalfPath }) }, side))) })] }) }), (0,jsx_runtime.jsx)("section", { id: "films", className: styles.afterTrailer, ref: filmWall, "aria-label": "\u5F71\u7247\u6D77\u62A5", tabIndex: -1, children: films.map(({ slug, title, poster }) => ((0,jsx_runtime.jsxs)("a", { className: styles.filmPoster, "data-film": slug, href: standalone ? `?film=${slug}` : `/films/${slug}`, onClick: (event) => {
-                                if (!home.current || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-                                    return;
-                                window.history.replaceState({ ...window.history.state, filmWallScroll: home.current.scrollTop }, "");
-                                const image = event.currentTarget.querySelector("img");
-                                if (image)
-                                    rememberPosterPosition(slug, image);
-                            }, children: [(0,jsx_runtime.jsx)(Image, { src: poster.src, width: poster.width, height: poster.height, alt: "", unoptimized: true }), (0,jsx_runtime.jsx)("span", { children: title })] }, slug))) })] })] }));
+                    } }, left))) }, starFall)), (0,jsx_runtime.jsxs)("div", { className: styles.trailerSequence, ref: trailerSequence, children: [(0,jsx_runtime.jsx)("div", { className: styles.trailerVisibility, ref: trailerVisibility, "aria-hidden": "true" }), (0,jsx_runtime.jsx)("section", { id: "answer", className: styles.answerPage, ref: answer, "aria-labelledby": "trailer-heading", tabIndex: -1, children: (0,jsx_runtime.jsxs)("div", { className: styles.trailerStage, children: [(0,jsx_runtime.jsxs)("div", { className: styles.trailerContent, children: [(0,jsx_runtime.jsx)("h2", { id: "trailer-heading", className: styles.trailerTitle, children: "The Trailer" }), (0,jsx_runtime.jsx)(TrailerPlayer, { source: standalone ? "./videos/trailer.mp4" : "/videos/trailer.mp4", visibility: trailerVisibility })] }), (0,jsx_runtime.jsx)("div", { className: styles.trailerStar, "aria-hidden": "true", children: ["left", "right"].map((side) => ((0,jsx_runtime.jsx)("svg", { className: styles.starHalf, "data-side": side, viewBox: "0 0 100 200", preserveAspectRatio: "none", children: (0,jsx_runtime.jsx)("path", { d: starHalfPath }) }, side))) })] }) }), (0,jsx_runtime.jsx)("section", { id: "films", className: styles.afterTrailer, ref: filmWall, "aria-label": "\u5F71\u7247\u6D77\u62A5", tabIndex: -1, children: films.map(({ slug, title, poster }) => {
+                            const posterLink = ((0,jsx_runtime.jsxs)("a", { className: styles.filmPoster, "data-film": slug, href: standalone ? `?film=${slug}` : `/films/${slug}`, onClick: (event) => {
+                                    if (!home.current || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                                        return;
+                                    window.history.replaceState({ ...window.history.state, filmWallScroll: home.current.scrollTop }, "");
+                                    const image = event.currentTarget.querySelector("img");
+                                    if (image)
+                                        rememberPosterPosition(slug, image);
+                                }, children: [(0,jsx_runtime.jsx)(Image, { src: poster.src, width: poster.width, height: poster.height, alt: "", unoptimized: true }), (0,jsx_runtime.jsx)("span", { children: title })] }, slug));
+                            if (slug !== "my-girl")
+                                return posterLink;
+                            return ((0,jsx_runtime.jsxs)("div", { className: styles.featuredFilm, children: [(0,jsx_runtime.jsxs)("p", { className: styles.filmStatement, children: ["Our goal is to help families talk about death, loss, and how we say goodbye", " ", (0,jsx_runtime.jsx)("span", { children: "\u2014 one film at a time." })] }), posterLink] }, slug));
+                        }) })] })] }));
 }
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/film-detail.tsx
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/film-detail.tsx
 "use client";
 
 
@@ -21949,10 +21988,10 @@ function FilmDetail({ film, backHref }) {
         if (poster.current)
             animatePosterArrival(slug, poster.current);
     }, [slug]);
-    return ((0,jsx_runtime.jsxs)("main", { className: styles.filmDetail, "data-film": slug, tabIndex: 0, children: [(0,jsx_runtime.jsx)("a", { href: backHref, children: "\u2190 Return" }), (0,jsx_runtime.jsx)("div", { className: styles.filmDetailLead, children: editorial?.lead }), (0,jsx_runtime.jsxs)("div", { className: styles.filmDetailColumns, children: [(0,jsx_runtime.jsx)(Image, { ref: poster, className: styles.filmDetailPoster, src: film.poster.src, width: film.poster.width, height: film.poster.height, alt: `${title} poster`, unoptimized: true }), (0,jsx_runtime.jsxs)("article", { className: styles.filmDetailCopy, children: [(0,jsx_runtime.jsxs)("header", { children: [(0,jsx_runtime.jsx)("h1", { children: title }), editorial && (0,jsx_runtime.jsx)("p", { className: styles.filmDetailCredit, children: editorial.credit })] }), editorial && ((0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("section", { className: styles.filmDetailNotes, children: [(0,jsx_runtime.jsx)("h2", { children: "They Say\uFF1A" }), (0,jsx_runtime.jsx)("p", { lang: "en", children: editorial.synopsis })] }), (0,jsx_runtime.jsxs)("section", { className: `${styles.filmDetailNotes} ${styles.filmDetailResponse}`, children: [(0,jsx_runtime.jsx)("h2", { children: "We Say\uFF1A" }), (0,jsx_runtime.jsx)("p", { lang: "en", children: editorial.response })] })] }))] })] })] }));
+    return ((0,jsx_runtime.jsxs)("main", { className: styles.filmDetail, "data-film": slug, tabIndex: 0, children: [(0,jsx_runtime.jsx)("a", { href: backHref, children: "\u2190 Return" }), (0,jsx_runtime.jsx)("div", { className: styles.filmDetailLead, children: editorial?.lead }), (0,jsx_runtime.jsxs)("div", { className: styles.filmDetailColumns, children: [(0,jsx_runtime.jsx)(Image, { ref: poster, className: styles.filmDetailPoster, src: film.poster.src, width: film.poster.width, height: film.poster.height, alt: `${title} poster`, unoptimized: true }), (0,jsx_runtime.jsxs)("article", { className: styles.filmDetailCopy, children: [(0,jsx_runtime.jsxs)("header", { children: [(0,jsx_runtime.jsx)("h1", { children: title }), editorial && (0,jsx_runtime.jsx)("p", { className: styles.filmDetailCredit, children: editorial.credit })] }), editorial && ((0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("section", { className: styles.filmDetailNotes, children: [(0,jsx_runtime.jsx)("h2", { children: "They Say\uFF1A" }), (0,jsx_runtime.jsx)("p", { lang: "en", children: editorial.synopsis })] }), (0,jsx_runtime.jsxs)("section", { className: `${styles.filmDetailNotes} ${styles.filmDetailResponse}`, children: [(0,jsx_runtime.jsx)("h2", { children: "We Say\uFF1A" }), (0,jsx_runtime.jsx)("p", { lang: "en", children: editorial.response })] }), (0,jsx_runtime.jsxs)("section", { className: styles.filmDetailNotes, children: [(0,jsx_runtime.jsx)("h2", { children: "Start Chatting With Your Child From:" }), (0,jsx_runtime.jsx)("p", { lang: "en", children: editorial.discussionQuestion })] })] }))] })] })] }));
 }
 
-;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-qypEdA/entry.tsx
+;// ../../../../../../private/var/folders/03/y3cr_5qd0jxf13z56scygbvr0000gn/T/film-particle-uB07iV/entry.tsx
 
 
 
